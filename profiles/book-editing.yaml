@@ -1,0 +1,35 @@
+version: 1
+profile:
+  id: book-editing
+  name: Book writing and editing
+  mode: writing
+context:
+  project: retrieval
+  root: C:/books/retrieval
+  objectives:
+  - Edit and review the retrieval book
+  authorized_directories:
+  - C:/books/retrieval
+  - C:/Projects/writer
+  documents:
+  - C:/books/retrieval/content
+sources:
+  history:
+    enabled: true
+    topics:
+    - retrieval
+    - embeddings
+  git:
+    enabled: true
+    repositories:
+    - C:/books/retrieval
+discovery:
+  max_findings: 5
+  priority:
+  - history
+  - git
+  history_seconds: 15
+  git_seconds: 8
+presentation:
+  collapsed_by_default: true
+  refresh: turn_boundary

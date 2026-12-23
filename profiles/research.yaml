@@ -1,0 +1,36 @@
+version: 1
+profile:
+  id: research
+  name: Research
+  mode: research
+context:
+  project: radar
+  root: C:/Projects/radar
+  objectives:
+  - Review competing evidence and prior investigations
+  authorized_directories:
+  - C:/Projects/radar
+  - C:/books/retrieval
+  documents:
+  - C:/Projects/radar/docs/research
+sources:
+  history:
+    enabled: true
+    topics:
+    - radar
+    - retrieval
+    - experiment
+  git:
+    enabled: true
+    repositories:
+    - C:/Projects/radar
+discovery:
+  max_findings: 5
+  priority:
+  - history
+  - git
+  history_seconds: 15
+  git_seconds: 8
+presentation:
+  collapsed_by_default: true
+  refresh: turn_boundary

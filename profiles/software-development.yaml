@@ -1,0 +1,38 @@
+version: 1
+profile:
+  id: software-development
+  name: Software development
+  mode: engineering
+context:
+  project: workbench
+  root: C:/Projects/workbench
+  objectives:
+  - Maintain local engineering infrastructure
+  authorized_directories:
+  - C:/Projects/workbench
+  - C:/Projects/history
+  - C:/Projects/worker
+  documents: []
+sources:
+  history:
+    enabled: true
+    topics:
+    - workbench
+    - history
+    - worker
+  git:
+    enabled: true
+    repositories:
+    - C:/Projects/workbench
+    - C:/Projects/history
+    - C:/Projects/worker
+discovery:
+  max_findings: 5
+  priority:
+  - git
+  - history
+  history_seconds: 15
+  git_seconds: 8
+presentation:
+  collapsed_by_default: true
+  refresh: turn_boundary

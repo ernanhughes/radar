@@ -1,0 +1,1 @@
+{"$schema":"https://pi.dev/schemas/pi-roam-plugin.schema.json","name":"ernanhughes.radar","version":"0.2.0","title":"Cognitive Radar","description":"Opt-in local discovery for the active conversation.","requires":["pi.sessions","pi.transcript","pi.harness"]}

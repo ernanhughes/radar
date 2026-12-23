@@ -223,3 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 # Local-only research outputs; never commit private evidence references.
 /experiments/local-results/
+
+# Local-only usage feedback (never commit).
+/radar-local/

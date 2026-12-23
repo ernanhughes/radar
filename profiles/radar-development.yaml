@@ -1,0 +1,35 @@
+version: 1
+profile:
+  id: radar-development
+  name: Radar development
+  mode: engineering
+context:
+  project: radar
+  root: C:/Projects/radar
+  objectives:
+  - Improve context-aware discovery
+  authorized_directories:
+  - C:/Projects/radar
+  - C:/Projects/zeromodel
+  documents: []
+sources:
+  history:
+    enabled: true
+    topics:
+    - radar
+    - zeromodel
+  git:
+    enabled: true
+    repositories:
+    - C:/Projects/radar
+    - C:/Projects/zeromodel
+discovery:
+  max_findings: 5
+  priority:
+  - git
+  - history
+  history_seconds: 15
+  git_seconds: 8
+presentation:
+  collapsed_by_default: true
+  refresh: turn_boundary

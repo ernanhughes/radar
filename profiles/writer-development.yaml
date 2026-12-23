@@ -1,0 +1,36 @@
+version: 1
+profile:
+  id: writer-development
+  name: Writer development
+  mode: engineering
+context:
+  project: writer
+  root: C:/Projects/writer
+  objectives:
+  - Maintain Writer and its integration boundaries
+  authorized_directories:
+  - C:/Projects/writer
+  - C:/Projects/workbench
+  - C:/Projects/zeromodel
+  documents: []
+sources:
+  history:
+    enabled: true
+    topics:
+    - writer
+  git:
+    enabled: true
+    repositories:
+    - C:/Projects/writer
+    - C:/Projects/workbench
+    - C:/Projects/zeromodel
+discovery:
+  max_findings: 5
+  priority:
+  - git
+  - history
+  history_seconds: 15
+  git_seconds: 8
+presentation:
+  collapsed_by_default: true
+  refresh: turn_boundary
