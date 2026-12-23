@@ -45,7 +45,3 @@ Build a verified quiescent snapshot with source timestamp semantics, source-spec
 ### Post-review fixture correction and repeat
 
 Added `tests/test_archive_fixture.py` covering database filter behavior (redactions, revisions, invalid time, non-message/empty/NULL text), journal guard, deterministic repeat and zero-opportunity/zero-result handling. All **5/5** tests passed after this addition; the independent reviewer had verified the original 3 only. Full archive rerun reproduced all retrieval counts, metrics and eligible-row identity digest exactly (load 2.617 s, rank 3.602 s). No ranking or gate changes. Atomic snapshot and independently verified event availability remain unresolved.
-
-### Publication-status correction (2026-12-23)
-
-The preceding repository-status paragraph records the state during CR-02 execution. Subsequently the owner authorized publication, and remote `main` was updated to commit `c404c30a8c554c5eef68d91d26214f0f0c051057` through GitHub. All 13 changed files were independently compared byte-for-byte to the local working copy at the beginning of CR-02A. Local Git metadata remains protected; the local HEAD still points to the initial commit. The frozen experiment results and interpretation above are unchanged.
