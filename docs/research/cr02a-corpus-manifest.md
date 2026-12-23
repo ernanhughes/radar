@@ -1,0 +1,18 @@
+# CR-02A corpus and provenance manifest (public-safe)
+
+Capture: 2026-12-23 17:34:13 UTC; source History archive captured to ignored private local snapshot. Size 4,136,808,448 bytes, source and snapshot SHA-256 `22c1ece7e971124b6fa2db29b6f793dec19e5fc19c138e4a0419ae0915f6493b`. Windows FileShare.Read denied ordinary writes/deletion throughout copy/hash; no WAL, SHM or journal observed; source size and mtime unchanged. SQLite quick_check: ok; post-run full snapshot digest matched. This is verified against captured bytes, not original provider authenticity or historical availability. Protocol SHA-256 before ranking `8de9881af4d620d57bd3e1036f9b2733d134d7df23ca0b7d75e481cf2b6c423a` (local hash, no independent timestamp seal).
+
+History schema separates item created_at_ms, ingested_at, thread first/last ingestion and source snapshot taken_at. `history/ingest.py` sets fresh ingested_at on new/changed items; unchanged raw hash skips updates; changed items preserve previous raw/hash in item_revisions, but revision time is replacement time, not historic availability. Provider adapters: Codex thread history imports provider timestamps; rollout record timestamps and thread max, fallback thread created from mtime; rollout snapshot ID may be NULL. Claude Code uses record timestamps (same ts for multiple blocks); OpenCode uses message time_created (assistant subparts inherit it) and session time_updated. Timezone-naive parsed values assume UTC. Source snapshot and thread-level source may differ; archive raw digest is normalized wrapper in some providers and does not establish original provider byte identity or factual truth. `redaction_count=0` is a detector flag, not proof of no secrets. No private records accessed by reviewing agent.
+
+## Exclusions (priority, exclusive counts)
+
+| Provider | Eligible | Wrong role/kind | Invalid event/thread time | Oversize | Secret flag/unknown |
+|---|---:|---:|---:|---:|---:|
+| Claude Code | 1,396 | 40,658 | 28 | 103 | 2 |
+| Codex | 3,008 | 129,885 | 24 | 65 | 17 |
+| OpenCode | 8,378 | 443,201 | 2,065 | 1,666 | 139 |
+| Total | 12,782 | 613,744 | 2,117 | 1,834 | 158 |
+
+630,635 rows total. No additional exclusions in the earlier-priority revision, empty or digest-mismatch categories among remaining assessed visible messages (reported zero, not proof of absence across all archive rows). Private source-specific reason accounting retained in `sealed/source-exclusions.json`; source IDs/identities not disclosed. Each selected source reference contains provider, thread source and snapshot source identity, source item/turn/thread IDs, archive row ID, rollout ordinal, stored and computed raw digest, exact text digest, normalized text digest, event/ingestion/snapshot times and passage offsets. Separate SQLite connection re-resolved records and exact spans. 625 distinct source locators, 663 selected candidate occurrences and 48 context spans passed; one occurrence has no source snapshot ID. Re-resolution is against the copied archive, not original providers.
+
+Follow-up audit: 4,914 threads with items; 2,104 stored thread-end times were stale/missing compared with observed max item time. Seven selected candidate occurrences had stale stored thread ends, but **zero** selected candidates had observed max item timestamp at or after their query event. This post-run check does not repair underlying provider semantics or prove historical completeness. Source availability remains retrospective event-time only: **663/663 candidate occurrences have ingested_at after the query event**. Same-root sibling/subagent mirrors can remain despite cross-thread exclusion; exact/near-copy metrics are lexical, not semantic duplicate truth.
